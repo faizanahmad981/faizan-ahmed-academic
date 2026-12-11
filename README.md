@@ -5,7 +5,7 @@ Academic website for Master's / direct PhD applications (2027 entry).
 ## Content
 
 - Biography, research interests, projects, experience
-- Hosted CV: [`public/Faizan_Academic_CV_Fall_2027.pdf`](./public/Faizan_Academic_CV_Fall_2027.pdf)
+- Hosted CV: [`public/Faizan_Ahmed_Academic_CV_Fall_2027.pdf`](./public/Faizan_Ahmed_Academic_CV_Fall_2027.pdf)
 - Separate from the job-focused [Faizan-Dev-Portfolio](../Faizan-Dev-Portfolio)
 
 ## Develop

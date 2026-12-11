@@ -19,7 +19,7 @@ export const profile = {
   tagline:
     "Reliable AI systems, healthcare informatics, and intelligent software for real-world deployment.",
   photo: "/profile.jpg",
-  cvPath: "/Faizan_Academic_CV_Fall_2027.pdf",
+  cvPath: "/Faizan_Ahmed_Academic_CV_Fall_2027.pdf",
   links: {
     email: "mailto:khawajfaizan258@gmail.com",
     github: "https://github.com/faizanahmad981",
@@ -35,7 +35,7 @@ export const bio = {
     "He is seeking Master's and direct PhD opportunities to investigate these challenges through systematic experimentation, empirical evaluation, and practical research prototypes.",
   ],
   long: [
-    "Faizan Ahmed holds a BS in Software Engineering from COMSATS University Islamabad, Abbottabad Campus (September 2020 to January 2025; medium of instruction: English). He currently works as an Associate Software Engineer at DevWhisp and previously contributed to AI & LLM automation at Databiqs.",
+    "Faizan Ahmed holds a BS in Software Engineering from COMSATS University Islamabad, Abbottabad Campus (September 2020 to January 2025; medium of instruction: English). He currently works as an Associate Software Engineer at DevWhisp on product development and project-based client delivery, and previously contributed to AI and LLM automation at Databiqs (July 2025 to August 2026).",
     "His independent and industry work spans healthcare SaaS (DocShape), vision-language medical image analysis (MediMind AI), and AI-powered service systems (BigWash). These experiences have shaped research interests in agentic AI and reliable LLM systems, healthcare AI and medical informatics, intelligent software engineering, and human-centered AI.",
     "He is preparing graduate applications for 2027 entry, including Master's pathways and direct PhD tracks depending on the university. His aim is systematic experimentation, empirical evaluation, and practical research prototypes in AI reliability and real-world deployment.",
   ],
@@ -247,6 +247,7 @@ export const projects: Project[] = [
     role: "Website Developer",
     url: "http://safinazsalon.com/",
     links: [{ label: "Visit website", href: "http://safinazsalon.com/" }],
+    logo: "/projects/safinaz-salon-card.png",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     category: "industry",
     featured: false,
@@ -264,6 +265,7 @@ export const projects: Project[] = [
     role: "Website Upgrade",
     url: "https://www.databiqs.com/",
     links: [{ label: "Visit website", href: "https://www.databiqs.com/" }],
+    logo: "/projects/databiqs-card.png",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js"],
     category: "industry",
     featured: false,
@@ -281,23 +283,37 @@ export const experience: ExperienceItem[] = [
   {
     company: "DevWhisp",
     role: "Associate Software Engineer",
-    location: "Mansehra, Pakistan",
-    period: "August 2026 to Present",
+    location: "Mansehra, Khyber Pakhtunkhwa, Pakistan",
+    period: "September 2026 to Present · Contract",
     bullets: [
-      "Develop and maintain web and cross-platform mobile applications using React.js, Next.js, React Native, and JavaScript.",
-      "Build modular interfaces, manage application state and form validation, and integrate REST APIs.",
-      "Perform debugging, testing, and performance optimization across product and client deliverables.",
+      "Working on both product development and project-based client delivery at DevWhisp.",
+      "Contribute to internal product features and client project deliverables across web and mobile applications.",
+      "Build and maintain applications using React.js, Next.js, React Native, and JavaScript.",
+      "Implement modular UI, state management, form validation, and REST API integrations.",
+      "Debug, test, and optimize performance for product releases and project milestones.",
     ],
   },
   {
     company: "Databiqs",
-    role: "Software Engineer, AI & LLM Automation",
-    location: "Lahore, Pakistan",
-    period: "February 2026 to August 2026",
+    role: "Software Engineer (AI & LLM Automation)",
+    location: "Lahore District, Punjab, Pakistan",
+    period: "July 2025 to August 2026 · Full-time",
     bullets: [
-      "Built LLM-driven automation workflows using n8n and Zapier, integrating third-party REST APIs and communication services.",
+      "Built AI automation workflows and production web applications at Databiqs.",
+      "Designed LLM-driven automation using n8n and Zapier, integrating Mailchimp and third-party APIs.",
       "Developed web applications using Next.js, TypeScript, Tailwind CSS, Supabase, and Three.js, including BigWash AI photo-quoting workflows.",
       "Conducted QA testing, debugging, and iterative feature delivery in an Agile team.",
+    ],
+  },
+  {
+    company: "Remote Project Base",
+    role: "Frontend Developer (Freelance)",
+    location: "Remote",
+    period: "December 2024 to June 2025 · Full-time",
+    bullets: [
+      "Worked on multiple real-world client projects using React.js and Next.js.",
+      "Built responsive interfaces with Tailwind CSS and delivered production-ready frontend features.",
+      "Collaborated remotely with clients on dashboards, marketing sites, and application UI work.",
     ],
   },
 ];
@@ -342,9 +358,14 @@ export const news: NewsItem[] = [
     text: "Preparing Master's / direct PhD applications for 2027 entry, focused on reliable AI systems and healthcare AI.",
   },
   {
+    date: "Sep 2026",
+    kind: "milestone",
+    text: "Joined DevWhisp as Associate Software Engineer, working on product development and project-based client delivery.",
+  },
+  {
     date: "Aug 2026",
     kind: "milestone",
-    text: "Joined DevWhisp as Associate Software Engineer.",
+    text: "Completed tenure at Databiqs as Software Engineer (AI & LLM Automation).",
   },
   {
     date: "2026",
@@ -357,7 +378,7 @@ export const news: NewsItem[] = [
     text: "Continuing independent development of DocShape (docshape.org), a healthcare SaaS for structured clinical documentation.",
   },
   {
-    date: "Feb 2026",
+    date: "Jul 2025",
     kind: "milestone",
     text: "Joined Databiqs as Software Engineer (AI & LLM Automation).",
   },
@@ -365,6 +386,11 @@ export const news: NewsItem[] = [
     date: "Jan 2025",
     kind: "milestone",
     text: "Completed BS in Software Engineering at COMSATS University Islamabad, Abbottabad Campus.",
+  },
+  {
+    date: "Dec 2024",
+    kind: "milestone",
+    text: "Began freelance frontend development (React.js / Next.js client projects; through Jun 2025).",
   },
 ];
 
