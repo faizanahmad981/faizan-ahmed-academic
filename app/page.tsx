@@ -1,69 +1,103 @@
-import Image from "next/image";
+import Link from "next/link";
+import BioSwitcher from "@/components/BioSwitcher";
+import PageShell from "@/components/PageShell";
+import ProjectLinks from "@/components/ProjectLinks";
+import SectionHeading from "@/components/SectionHeading";
+import { news, projects, researchInterests } from "@/lib/data";
 
-export default function Home() {
+export default function HomePage() {
+  const featured = projects.filter((p) => p.featured);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <PageShell showHero>
+      <SectionHeading id="biography" eyebrow="Introduction">
+        Biography
+      </SectionHeading>
+      <BioSwitcher />
+
+      <div className="note-callout">
+        <span className="note-callout-title">Applications</span>
+        Preparing <strong>Master&apos;s and direct PhD applications for 2027
+        entry</strong>. Open to advisors and labs working on AI reliability,
+        healthcare AI, and real-world deployment through systematic
+        experimentation and empirical evaluation.
+      </div>
+
+      <SectionHeading id="research-focus" eyebrow="Focus">
+        Research interests
+      </SectionHeading>
+      <div className="home-focus-grid">
+        {researchInterests.map((item) => (
+          <Link
+            key={item.id}
+            href={`/research#${item.id}`}
+            className="home-focus-card"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <span className="home-focus-icon">Theme</span>
+            <span className="home-focus-title">{item.title}</span>
+            <span className="home-focus-question">{item.question}</span>
+          </Link>
+        ))}
+      </div>
+
+      <SectionHeading id="selected-projects" eyebrow="Work">
+        Selected projects
+      </SectionHeading>
+      <p className="page-lede">
+        Academic and industry projects that shape my graduate application. Full
+        list on the <Link href="/projects">projects page</Link>.
+      </p>
+      <div className="project-list">
+        {featured.map((project) => (
+          <article key={project.id} className="project-card">
+            <h3>{project.title}</h3>
+            <div className="project-meta">
+              <span>{project.role}</span>
+              <span>·</span>
+              <span>
+                {project.category === "research"
+                  ? "Research-oriented"
+                  : "Industry"}
+              </span>
+            </div>
+            <p>{project.summary}</p>
+            {project.category === "industry" ? (
+              <ul>
+                {project.highlights.slice(0, 3).map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            ) : null}
+            <div className="stack-pills">
+              {project.stack.map((s) => (
+                <span key={s} className="stack-pill">
+                  {s}
+                </span>
+              ))}
+            </div>
+            <ProjectLinks
+              links={project.links}
+              url={project.url}
+              fallbackLabel="Open"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </article>
+        ))}
+      </div>
+
+      <SectionHeading id="updates" eyebrow="Timeline">
+        Recent updates
+      </SectionHeading>
+      <div className="updates-rail">
+        {news.map((item) => (
+          <div
+            key={`${item.date}-${item.text.slice(0, 28)}`}
+            className="update-item"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <span className="update-date">{item.date}</span>
+            <p className="update-text">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </PageShell>
   );
 }
