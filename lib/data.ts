@@ -247,7 +247,7 @@ export const projects: Project[] = [
     role: "Website Developer",
     url: "http://safinazsalon.com/",
     links: [{ label: "Visit website", href: "http://safinazsalon.com/" }],
-    logo: "/projects/safinaz-salon-card.png",
+    logo: "/projects/safinaz-salon-card-clean.png",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     category: "industry",
     featured: false,
