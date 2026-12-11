@@ -1,3 +1,13 @@
+import type {
+  EducationItem,
+  ExperienceItem,
+  NavLink,
+  NewsItem,
+  Project,
+  ResearchInterest,
+  SkillGroups,
+} from "@/lib/types";
+
 export const profile = {
   name: "Faizan Ahmed",
   shortName: "Faizan Ahmed",
@@ -8,14 +18,13 @@ export const profile = {
   email: "khawajfaizan258@gmail.com",
   tagline:
     "Reliable AI systems, healthcare informatics, and intelligent software for real-world deployment.",
+  photo: "/profile.jpg",
   cvPath: "/Faizan_Academic_CV_Fall_2027.pdf",
   links: {
     email: "mailto:khawajfaizan258@gmail.com",
     github: "https://github.com/faizanahmad981",
     linkedin: "https://www.linkedin.com/in/faizan-ahmed258/",
-    portfolio: "https://github.com/faizanahmad981",
     docshape: "https://docshape.org",
-    theramilo: "https://theramilo.com",
     bigwash: "https://fans.bigwash.com/",
   },
 } as const;
@@ -27,50 +36,69 @@ export const bio = {
   ],
   long: [
     "Faizan Ahmed holds a BS in Software Engineering from COMSATS University Islamabad, Abbottabad Campus (September 2020 to January 2025; medium of instruction: English). He currently works as an Associate Software Engineer at DevWhisp and previously contributed to AI & LLM automation at Databiqs.",
-    "His independent and industry work spans healthcare SaaS (DocShape), vision-language medical image analysis (MediMind AI), physiotherapy workflows (TheraMilo), and AI-powered service systems (BigWash). These experiences have shaped research interests in agentic AI and reliable LLM systems, healthcare AI and medical informatics, intelligent software engineering, and human-centered AI.",
+    "His independent and industry work spans healthcare SaaS (DocShape), vision-language medical image analysis (MediMind AI), and AI-powered service systems (BigWash). These experiences have shaped research interests in agentic AI and reliable LLM systems, healthcare AI and medical informatics, intelligent software engineering, and human-centered AI.",
     "He is preparing graduate applications for 2027 entry, including Master's pathways and direct PhD tracks depending on the university. His aim is systematic experimentation, empirical evaluation, and practical research prototypes in AI reliability and real-world deployment.",
   ],
-};
+} as const;
 
-export const researchInterests = [
+export const researchInterests: ResearchInterest[] = [
   {
     id: "agentic-ai",
     title: "Agentic AI and Reliable LLM Systems",
     question:
       "How can multi-agent orchestration, RAG, tool calling, and hallucination mitigation make LLM systems trustworthy in production?",
-    icon: "bot",
+    methods: [
+      "Empirical evaluation of LLM systems",
+      "Hallucination & failure-mode analysis",
+      "RAG / retrieval quality assessment",
+      "Experimental design & ablation studies",
+    ],
   },
   {
     id: "healthcare-ai",
     title: "Healthcare AI and Medical Informatics",
     question:
       "How can vision-language models support structured clinical reporting and safer medical image analysis workflows?",
-    icon: "heart",
+    methods: [
+      "Clinical workflow & safety constraints",
+      "Human evaluation protocols",
+      "Hallucination & failure-mode analysis",
+    ],
   },
   {
     id: "intelligent-se",
     title: "Intelligent Software Engineering",
     question:
       "How can workflow orchestration, scalable APIs, and system reliability support AI-enabled services?",
-    icon: "code",
+    methods: [
+      "Reproducible research prototypes",
+      "Experimental design & ablation studies",
+    ],
   },
   {
     id: "human-ai",
     title: "Human-Centered AI",
     question:
       "How can AI-assisted decision-making remain trustworthy through careful human-AI collaboration design?",
-    icon: "users",
+    methods: [
+      "Human evaluation protocols",
+      "Literature synthesis for open problems",
+    ],
   },
   {
     id: "multimodal",
     title: "Applied ML and Multimodal AI",
     question:
       "How should multimodal models be evaluated when deployed in real-world applications?",
-    icon: "layers",
+    methods: [
+      "Empirical evaluation of LLM systems",
+      "Experimental design & ablation studies",
+      "Reproducible research prototypes",
+    ],
   },
-] as const;
+];
 
-export const education = [
+export const education: EducationItem[] = [
   {
     degree: "BS in Software Engineering",
     institution: "COMSATS University Islamabad, Abbottabad Campus",
@@ -78,17 +106,18 @@ export const education = [
     period: "September 2020 to January 2025",
     note: "Medium of instruction: English (official certificate available)",
   },
-] as const;
+];
 
-export const projects = [
+export const projects: Project[] = [
   {
     id: "docshape",
     title: "DocShape",
     role: "Independent Creator & Developer",
     url: "https://docshape.org",
     links: [{ label: "Website", href: "https://docshape.org" }],
+    logo: "/projects/docshape-card.png",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
-    category: "research" as const,
+    category: "research",
     featured: true,
     summary:
       "Healthcare SaaS platform for clinical workflow management and structured medical documentation: patient records, prescriptions, laboratory records, and surgical documentation.",
@@ -103,14 +132,14 @@ export const projects = [
     title: "MediMind AI",
     role: "Medical Image Analysis",
     url: null,
-    links: [] as { label: string; href: string }[],
+    links: [],
     stack: [
       "Python",
       "Streamlit",
       "Google Gemini Vision-Language API",
       "Structured prompting",
     ],
-    category: "research" as const,
+    category: "research",
     featured: true,
     summary:
       "Vision-language prototype for medical image analysis that generates structured anomaly observations, follow-up test suggestions, and care notes.",
@@ -124,9 +153,9 @@ export const projects = [
     title: "JointOffice Detector",
     role: "Undergraduate Final Year Project",
     url: null,
-    links: [] as { label: string; href: string }[],
+    links: [],
     stack: ["React Native", "Redux", "Firebase"],
-    category: "research" as const,
+    category: "research",
     featured: false,
     summary:
       "Mobile application connecting freelancers and businesses with coworking spaces, with map-based discovery and push notifications.",
@@ -135,29 +164,15 @@ export const projects = [
     ],
   },
   {
-    id: "theramilo",
-    title: "TheraMilo",
-    role: "Developer Contributor",
-    url: "https://theramilo.com",
-    links: [{ label: "Website", href: "https://theramilo.com" }],
-    stack: ["React Native", "Node.js", "NestJS", "PostgreSQL"],
-    category: "industry" as const,
-    featured: false,
-    summary:
-      "Patient-practitioner workflows for physiotherapy session and treatment coordination.",
-    highlights: [
-      "Implemented responsive interfaces and reliable application state handling.",
-    ],
-  },
-  {
     id: "bigwash",
     title: "BigWash: Pressure Washing Operations Platform",
-    role: "Developer Contributor · Databiqs",
+    role: "Developer Contributor, Databiqs",
     url: "https://fans.bigwash.com/",
     links: [
       { label: "Platform", href: "https://fans.bigwash.com/" },
       { label: "Marketing site", href: "https://bigwash.com" },
     ],
+    logo: "/projects/bigwash-card.png",
     stack: [
       "Next.js",
       "TypeScript",
@@ -168,13 +183,13 @@ export const projects = [
       "Cloudinary",
       "Google Calendar",
     ],
-    category: "industry" as const,
+    category: "industry",
     featured: true,
     summary:
       "End-to-end operations platform for pressure-washing businesses: AI photo quotes, Stripe deposit/escrow, admin job assignment, and technician field workflows with Stripe Connect.",
     highlights: [
       "Built AI-powered photo-quoting workflows that turn job photos into structured service quotes.",
-      "Shipped role-based portals (Client / Technician / Admin / Super Admin) across quote → pay → assign → complete → escrow.",
+      "Shipped role-based portals (Client / Technician / Admin / Super Admin) across quote, pay, assign, complete, and escrow.",
       "Integrated Stripe deposits, 48-hour escrow, GPS check-in, Connect payouts, and contractor compliance flows.",
       "Practical case study in deploying multimodal AI inside a real-world service operations system.",
     ],
@@ -185,10 +200,21 @@ export const projects = [
     role: "Developer Contributor",
     url: "https://sellermargins-website.vercel.app/",
     links: [
-      { label: "Website & CRM", href: "https://sellermargins-website.vercel.app/" },
+      {
+        label: "Website & CRM",
+        href: "https://sellermargins-website.vercel.app/",
+      },
     ],
-    stack: ["Next.js", "Tailwind CSS", "Redux", "Clerk", "Stripe", "API Integration"],
-    category: "industry" as const,
+    logo: "/projects/seller-margin-card.png",
+    stack: [
+      "Next.js",
+      "Tailwind CSS",
+      "Redux",
+      "Clerk",
+      "Stripe",
+      "API Integration",
+    ],
+    category: "industry",
     featured: true,
     summary:
       "Marketplace seller platform that connects Amazon, eBay, and related channels and surfaces real-time seller data through a responsive CRM.",
@@ -198,9 +224,60 @@ export const projects = [
       "Focused on clear CRM surfaces for seller metrics, listings, and operational data.",
     ],
   },
-] as const;
+  {
+    id: "efamily",
+    title: "EFAMILY",
+    role: "Mobile Developer",
+    url: null,
+    links: [],
+    stack: ["React Native", "Firebase", "Redux"],
+    category: "industry",
+    featured: false,
+    summary:
+      "Cross-platform family management app with Admin and Member roles for shared household coordination.",
+    highlights: [
+      "Built role-based Admin and Member experiences for household task assignment and control.",
+      "Implemented shared workflows with Firebase-backed data and Redux state management.",
+      "Delivered a practical mobile product surface for family organization and collaboration.",
+    ],
+  },
+  {
+    id: "safinaz-salon",
+    title: "Safina'z Salon Website",
+    role: "Website Developer",
+    url: "http://safinazsalon.com/",
+    links: [{ label: "Visit website", href: "http://safinazsalon.com/" }],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    category: "industry",
+    featured: false,
+    summary:
+      "Business website for Safina'z Salon in Mansehra: services, bridal packages, course offering, and booking-oriented contact flows.",
+    highlights: [
+      "Designed and built a calm, conversion-focused salon website for makeup, hair, skin, and bridal services.",
+      "Structured service menus, packages, and clear WhatsApp / phone contact paths for appointments.",
+      "Delivered a local business web presence oriented around booking and brand storytelling.",
+    ],
+  },
+  {
+    id: "databiqs-website",
+    title: "Databiqs Website Refresh",
+    role: "Website Upgrade",
+    url: "https://www.databiqs.com/",
+    links: [{ label: "Visit website", href: "https://www.databiqs.com/" }],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js"],
+    category: "industry",
+    featured: false,
+    summary:
+      "Independently upgraded the Databiqs company website with a new theme and modern product presentation for AI and full-stack services.",
+    highlights: [
+      "Rebuilt the visual theme and page structure for a cleaner, more professional company site.",
+      "Improved service storytelling for AI automation, web apps, and client outcomes.",
+      "Aligned the marketing site with Databiqs' AI and full-stack delivery positioning.",
+    ],
+  },
+];
 
-export const experience = [
+export const experience: ExperienceItem[] = [
   {
     company: "DevWhisp",
     role: "Associate Software Engineer",
@@ -223,9 +300,9 @@ export const experience = [
       "Conducted QA testing, debugging, and iterative feature delivery in an Agile team.",
     ],
   },
-] as const;
+];
 
-export const skills = {
+export const skills: SkillGroups = {
   ai: [
     "Vision-language model integration",
     "Structured prompting",
@@ -256,40 +333,40 @@ export const skills = {
     "REST APIs",
     "Git",
   ],
-} as const;
+};
 
-export const news = [
+export const news: NewsItem[] = [
   {
     date: "2027",
-    kind: "milestone" as const,
+    kind: "milestone",
     text: "Preparing Master's / direct PhD applications for 2027 entry, focused on reliable AI systems and healthcare AI.",
   },
   {
     date: "Aug 2026",
-    kind: "milestone" as const,
+    kind: "milestone",
     text: "Joined DevWhisp as Associate Software Engineer.",
   },
   {
     date: "2026",
-    kind: "project" as const,
+    kind: "project",
     text: "Contributed to BigWash (fans.bigwash.com): AI photo quoting and pressure-washing operations platform at Databiqs.",
   },
   {
     date: "2026",
-    kind: "project" as const,
+    kind: "project",
     text: "Continuing independent development of DocShape (docshape.org), a healthcare SaaS for structured clinical documentation.",
   },
   {
     date: "Feb 2026",
-    kind: "milestone" as const,
+    kind: "milestone",
     text: "Joined Databiqs as Software Engineer (AI & LLM Automation).",
   },
   {
     date: "Jan 2025",
-    kind: "milestone" as const,
+    kind: "milestone",
     text: "Completed BS in Software Engineering at COMSATS University Islamabad, Abbottabad Campus.",
   },
-] as const;
+];
 
 export const activities = [
   "VisioSpark, COMSATS University Islamabad, Wah Campus: participant in a two-member team.",
@@ -301,11 +378,25 @@ export const languages = [
   "Hindko",
 ] as const;
 
-export const navLinks = [
+export const navLinks: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/research", label: "Research" },
   { href: "/projects", label: "Projects" },
   { href: "/experience", label: "Experience" },
   { href: "/cv", label: "CV" },
+];
+
+export const skillSections = [
+  { title: "AI prototyping & automation", items: skills.ai },
+  { title: "Programming & web/mobile", items: skills.programming },
+  { title: "Backend & tools", items: skills.backend },
 ] as const;
+
+export function getFeaturedProjects(): Project[] {
+  return projects.filter((project) => project.featured);
+}
+
+export function getProjectsByCategory(category: Project["category"]): Project[] {
+  return projects.filter((project) => project.category === category);
+}

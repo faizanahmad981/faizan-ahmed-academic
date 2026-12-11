@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import PageShell from "@/components/PageShell";
-import SectionHeading from "@/components/SectionHeading";
+import PageHero from "@/components/content/PageHero";
+import SectionHeading from "@/components/content/SectionHeading";
+import PageShell from "@/components/layout/PageShell";
+import Reveal from "@/components/ui/Reveal";
 import {
   activities,
   bio,
   education,
   languages,
   profile,
-  skills,
+  skillSections,
 } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -17,84 +19,112 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <PageShell>
-      <h1 className="page-title">About</h1>
-      <p className="page-lede">
-        Background, education, skills, and languages for {profile.name}.
-      </p>
+      <PageHero
+        eyebrow="Profile"
+        title="About"
+        lede={`Background, education, skills, and languages for ${profile.name}. A concise academic overview for Master's and PhD applications.`}
+        meta={["Software Engineering", "AI systems", "2027 applications"]}
+      />
 
-      <SectionHeading id="biography">Biography</SectionHeading>
-      {bio.long.map((p) => (
-        <p key={p.slice(0, 40)}>{p}</p>
-      ))}
+      <SectionHeading id="biography" eyebrow="Story">
+        Biography
+      </SectionHeading>
+      <Reveal>
+        <div className="prose-panel">
+          {bio.long.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </Reveal>
 
-      <SectionHeading id="education">Education</SectionHeading>
-      <div className="record-list-stack">
-        {education.map((item) => (
-          <article key={item.degree} className="record-card">
-            <h3>{item.degree}</h3>
-            <div className="record-meta">
-              <span>{item.institution}</span>
-              <span>·</span>
-              <span>{item.location}</span>
-              <span>·</span>
-              <span>{item.period}</span>
-            </div>
-            <p>{item.note}</p>
-          </article>
+      <SectionHeading id="education" eyebrow="Training">
+        Education
+      </SectionHeading>
+      <div className="record-list">
+        {education.map((item, index) => (
+          <Reveal
+            key={item.degree}
+            as="article"
+            className="card"
+            delay={index * 60}
+          >
+            <h3 className="card__title">{item.degree}</h3>
+            <p className="card__meta">
+              {item.institution} · {item.location} · {item.period}
+            </p>
+            <p className="card__summary">{item.note}</p>
+          </Reveal>
         ))}
       </div>
 
-      <SectionHeading id="skills">Technical &amp; Research-Oriented Skills</SectionHeading>
+      <SectionHeading id="skills" eyebrow="Toolkit">
+        Technical Skills
+      </SectionHeading>
       <div className="skills-grid">
-        <div className="skills-block">
-          <h3>AI prototyping &amp; automation</h3>
-          <ul>
-            {skills.ai.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="skills-block">
-          <h3>Programming &amp; web/mobile</h3>
-          <ul>
-            {skills.programming.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="skills-block">
-          <h3>Backend &amp; tools</h3>
-          <ul>
-            {skills.backend.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-        </div>
+        {skillSections.map((section, index) => (
+          <Reveal
+            key={section.title}
+            className="skills-block"
+            delay={index * 70}
+          >
+            <h3>{section.title}</h3>
+            <ul>
+              {section.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Reveal>
+        ))}
       </div>
 
-      <SectionHeading id="activities">Academic Activities</SectionHeading>
-      <ul>
-        {activities.map((a) => (
-          <li key={a}>{a}</li>
-        ))}
-      </ul>
+      <SectionHeading id="activities" eyebrow="Campus">
+        Academic Activities
+      </SectionHeading>
+      <Reveal>
+        <ul className="chip-list">
+          {activities.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </Reveal>
 
-      <SectionHeading id="languages">Languages</SectionHeading>
-      <ul>
-        {languages.map((l) => (
-          <li key={l}>{l}</li>
-        ))}
-      </ul>
+      <SectionHeading id="languages" eyebrow="Communication">
+        Languages
+      </SectionHeading>
+      <Reveal>
+        <ul className="chip-list">
+          {languages.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </Reveal>
 
-      <SectionHeading id="contact">Contact</SectionHeading>
-      <p>
-        Email:{" "}
-        <a href={profile.links.email}>{profile.email}</a>
-        <br />
-        Location: {profile.location}
-        <br />
-        Phone: {profile.phone}
-      </p>
+      <SectionHeading id="contact" eyebrow="Reach out">
+        Contact
+      </SectionHeading>
+      <Reveal>
+        <div className="contact-card">
+          <div className="contact-card__row">
+            <span className="contact-card__label">Email</span>
+            <a className="contact-card__value" href={profile.links.email}>
+              {profile.email}
+            </a>
+          </div>
+          <div className="contact-card__row">
+            <span className="contact-card__label">Location</span>
+            <span className="contact-card__value">{profile.location}</span>
+          </div>
+          <div className="contact-card__row">
+            <span className="contact-card__label">Phone</span>
+            <a
+              className="contact-card__value"
+              href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+            >
+              {profile.phone}
+            </a>
+          </div>
+        </div>
+      </Reveal>
     </PageShell>
   );
 }
