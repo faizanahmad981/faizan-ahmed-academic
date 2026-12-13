@@ -20,6 +20,8 @@ export const profile = {
     "Reliable AI systems, healthcare informatics, and intelligent software for real-world deployment.",
   photo: "/profile.jpg",
   cvPath: "/Faizan_Ahmed_Academic_CV_Fall_2027.pdf",
+  // Private share link for professors only — not shown in site UI
+  transcriptPath: "/cv/BS-Software-Eng-Transcript.pdf",
   links: {
     email: "mailto:khawajfaizan258@gmail.com",
     github: "https://github.com/faizanahmad981",
